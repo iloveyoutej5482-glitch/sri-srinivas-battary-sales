@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sri Srinivas Battery Sales – Authorized Livguard Dealer | Narsipatnam</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C0271F;
+    --red-dark: #8B1A14;
+    --red-light: #FDECEA;
+    --gold: #E8A020;
+    --gold-light: #FFF6E6;
+    --black: #111111;
+    --dark: #1C1C1C;
+    --mid: #3A3A3A;
+    --muted: #6B6B6B;
+    --border: #DEDEDE;
+    --surface: #F7F6F3;
+    --white: #FFFFFF;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Rajdhani', sans-serif; line-height: 1.15; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 3px solid var(--red);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px; font-weight: 700; color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .nav-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px; font-weight: 700; color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: #AAAAAA; text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.3px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--red); color: var(--white);
+    padding: 8px 18px; border-radius: var(--radius);
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 86vh;
+    background: var(--black);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 5% 5% 6%;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(192,39,31,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192,39,31,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -10%; right: 10%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,39,31,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 640px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,160,32,0.15);
+    border: 1px solid rgba(232,160,32,0.4);
+    color: var(--gold);
+    font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-sub {
+    font-size: 18px; color: #BBBBBB; font-weight: 300;
+    margin-bottom: 32px; max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 14px 28px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 14px 28px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 18px;
+    margin-left: auto;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px; min-width: 180px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 36px; font-weight: 700; color: var(--white);
+  }
+  .stat-card .num span { color: var(--red); }
+  .stat-card .label { font-size: 12px; color: #999; letter-spacing: 0.5px; margin-top: 2px; }
+  .hero-inner { width: 100%; display: flex; align-items: center; }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--surface);
+    border-top: 3px solid var(--red);
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 500; color: var(--mid);
+  }
+  .trust-item .icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--red-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 80px 5%; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; color: var(--black);
+    margin-bottom: 14px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--muted); max-width: 520px;
+    margin-bottom: 48px;
+  }
+
+  /* ─── PRODUCTS ─── */
+  .products { background: var(--white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    background: var(--white);
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 32px rgba(192,39,31,0.12);
+    transform: translateY(-4px);
+  }
+  .product-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+  .product-img.red-bg { background: var(--red-light); }
+  .product-img.gold-bg { background: var(--gold-light); }
+  .product-img.dark-bg { background: #F0F0F0; }
+  .product-tag {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--red); color: var(--white);
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .product-body { padding: 20px; }
+  .product-body h3 { font-size: 20px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+  .product-body p { font-size: 14px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .product-features { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+  .product-features li {
+    font-size: 13px; color: var(--mid);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .product-features li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--red); flex-shrink: 0;
+  }
+  .product-link {
+    font-size: 14px; font-weight: 500; color: var(--red);
+    text-decoration: none; display: flex; align-items: center; gap: 4px;
+  }
+  .product-link:hover { text-decoration: underline; }
+
+  /* ─── WHY US ─── */
+  .why { background: var(--black); }
+  .why .section-title { color: var(--white); }
+  .why .section-label { color: var(--gold); }
+  .why .section-desc { color: #888; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .why-card:hover {
+    border-color: rgba(192,39,31,0.4);
+    background: rgba(192,39,31,0.06);
+  }
+  .why-icon {
+    font-size: 32px; margin-bottom: 16px;
+    display: block;
+  }
+  .why-card h4 {
+    font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px;
+  }
+  .why-card p { font-size: 14px; color: #888; line-height: 1.5; }
+
+  /* ─── BRANDS ─── */
+  .brands { background: var(--surface); text-align: center; padding: 60px 5%; }
+  .brands .section-title { margin-bottom: 8px; }
+  .brands .section-desc { margin: 0 auto 40px; }
+  .brand-logos {
+    display: flex; align-items: center; justify-content: center;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .brand-chip {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 28px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--red);
+    letter-spacing: 0.5px;
+    transition: box-shadow 0.2s;
+  }
+  .brand-chip:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .brand-chip.primary {
+    background: var(--red); color: var(--white);
+    font-size: 22px;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--white); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  .contact-info-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .contact-info-header {
+    background: var(--red); padding: 24px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .contact-info-header .avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--white);
+  }
+  .contact-info-header h3 {
+    font-size: 20px; color: var(--white); font-weight: 700;
+  }
+  .contact-info-header p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .contact-rows { padding: 8px 0; }
+  .contact-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--red-light); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-row-text .label {
+    font-size: 11px; color: var(--muted); letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 2px;
+  }
+  .contact-row-text .val {
+    font-size: 15px; font-weight: 500; color: var(--dark);
+  }
+  .contact-row-text a { color: var(--red); text-decoration: none; }
+  .contact-row-text a:hover { text-decoration: underline; }
+
+  /* hours badge */
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #EAFAF1; border: 1px solid #A3D9B5;
+    color: #1E7A44; font-size: 12px; font-weight: 500;
+    padding: 4px 10px; border-radius: 20px;
+    margin-top: 4px;
+  }
+  .open-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #1E7A44; }
+
+  /* Map embed */
+  .map-container {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    height: 360px;
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* ─── CTA STRIP ─── */
+  .cta-strip {
+    background: var(--red);
+    padding: 60px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .cta-strip h2 { font-size: clamp(22px, 3.5vw, 36px); color: var(--white); font-weight: 700; }
+  .cta-strip p { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 6px; }
+  .btn-white {
+    background: var(--white); color: var(--red);
+    padding: 14px 32px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    white-space: nowrap; transition: opacity 0.2s;
+    display: inline-block;
+  }
+  .btn-white:hover { opacity: 0.88; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 48px 5% 28px;
+    border-top: 3px solid var(--red);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px; margin-bottom: 40px;
+  }
+  @media (max-width: 680px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  .footer-brand p { font-size: 14px; color: #888; margin-top: 10px; max-width: 280px; line-height: 1.6; }
+  .footer-brand .logo-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 4px;
+  }
+  .footer-brand .logo-circle {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--red); display: flex; align-items: center;
+    justify-content: center; font-family: 'Rajdhani', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--white);
+  }
+  .footer-brand .logo-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--white);
+  }
+  .footer-col h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: #AAA;
+    margin-bottom: 14px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a {
+    font-size: 14px; color: #666; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom p { font-size: 13px; color: #555; }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  }
+  .wa-bubble {
+    background: #25D366; color: var(--white);
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: wa-pulse 2.5s infinite;
+  }
+  .wa-bubble:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+    animation: none;
+  }
+  .wa-tooltip {
+    background: var(--black); color: var(--white);
+    font-size: 13px; font-weight: 500;
+    padding: 8px 14px; border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .wa-float:hover .wa-tooltip {
+    opacity: 1; transform: translateX(0);
+  }
+  @keyframes wa-pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.75); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .hero-inner { flex-direction: column; gap: 40px; }
+    .hero-stats { flex-direction: row; margin-left: 0; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .trust-bar { gap: 20px; }
+    .hero-stats { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">SS</div>
+    <span class="nav-name">Sri Srinivas Battery Sales</span>
+  </div>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#why">Why Us</a>
+    <a href="#brands">Brands</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <a href="https://wa.me/919290468854?text=Hi%2C%20I%20want%20to%20enquire%20about%20batteries" target="_blank" rel="noopener" style="background:#25D366;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:6px;">💬 WhatsApp</a>
+    <a href="tel:09290468854" class="nav-cta">📞 Call Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span>Authorized Livguard Dealer</div>
+      <h1>Power Your<br/><span>Home & Business</span></h1>
+      <p class="hero-sub">Your trusted battery &amp; inverter store in Narsipatnam — quality products, expert advice, doorstep delivery.</p>
+      <div class="hero-actions">
+        <a href="tel:09290468854" class="btn-primary">📞 Call: 092904 68854</a>
+        <a href="https://wa.me/919290468854?text=Hi%2C%20I%20want%20to%20enquire%20about%20batteries" target="_blank" rel="noopener" style="background:#25D366;color:#fff;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity 0.2s;">💬 WhatsApp Us</a>
+        <a href="#products" class="btn-outline">View Products</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="num">10<span>+</span></div>
+        <div class="label">Years of service</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">500<span>+</span></div>
+        <div class="label">Happy customers</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">9<span>am–9pm</span></div>
+        <div class="label">Open daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="icon">🏆</div>Authorized Livguard Dealer</div>
+  <div class="trust-item"><div class="icon">🔋</div>All Battery Types</div>
+  <div class="trust-item"><div class="icon">⚡</div>Inverter Solutions</div>
+  <div class="trust-item"><div class="icon">🚚</div>Doorstep Service</div>
+  <div class="trust-item"><div class="icon">🛡️</div>Genuine Warranty</div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">What we sell</div>
+  <h2 class="section-title">Our Product Range</h2>
+  <p class="section-desc">From home inverter batteries to automotive and industrial solutions — we stock it all.</p>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img red-bg">🔋<span class="product-tag">Bestseller</span></div>
+      <div class="product-body">
+        <h3>Inverter Batteries</h3>
+        <p>Long backup, low maintenance tubular and flat-plate inverter batteries for homes and offices.</p>
+        <ul class="product-features">
+          <li>Tall Tubular series</li>
+          <li>Flat Plate range</li>
+          <li>150Ah – 220Ah options</li>
+          <li>3–5 year warranty</li>
+        </ul>
+        <a href="tel:09290468854" class="product-link">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img gold-bg">🚗<span class="product-tag">Popular</span></div>
+      <div class="product-body">
+        <h3>Automotive Batteries</h3>
+        <p>Reliable batteries for cars, bikes, trucks, and commercial vehicles with quick installation.</p>
+        <ul class="product-features">
+          <li>Car & SUV batteries</li>
+          <li>Two-wheeler batteries</li>
+          <li>Truck & bus batteries</li>
+          <li>Fast-charge technology</li>
+        </ul>
+        <a href="tel:09290468854" class="product-link">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img dark-bg">⚡</div>
+      <div class="product-body">
+        <h3>Inverters & UPS</h3>
+        <p>Home and office inverters with smart charging and overload protection for uninterrupted power.</p>
+        <ul class="product-features">
+          <li>Sine wave inverters</li>
+          <li>Solar-ready models</li>
+          <li>Digital display</li>
+          <li>Auto-reset protection</li>
+        </ul>
+        <a href="tel:09290468854" class="product-link">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img red-bg">☀️</div>
+      <div class="product-body">
+        <h3>Solar Batteries</h3>
+        <p>Deep cycle solar batteries for residential and agricultural solar power setups.</p>
+        <ul class="product-features">
+          <li>Deep cycle design</li>
+          <li>High charge acceptance</li>
+          <li>Corrosion-resistant</li>
+          <li>Long cycle life</li>
+        </ul>
+        <a href="tel:09290468854" class="product-link">Enquire Now →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-label">Why choose us</div>
+  <h2 class="section-title">The Sri Srinivas Advantage</h2>
+  <p class="section-desc">Serving Narsipatnam and surrounding areas with genuine products and honest service.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🏅</span>
+      <h4>Authorized Dealer</h4>
+      <p>Official Livguard dealer — every product is genuine with manufacturer warranty you can claim hassle-free.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔧</span>
+      <h4>Expert Guidance</h4>
+      <p>Years of hands-on experience helping customers pick the right battery for their exact power needs.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💰</span>
+      <h4>Competitive Pricing</h4>
+      <p>Factory-direct supply chain keeps our prices sharp — no middlemen, no inflated MRP.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📍</span>
+      <h4>Local & Reliable</h4>
+      <p>Based in Peda Boddepalle — we know the area, provide local delivery, and are always reachable.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🕘</span>
+      <h4>Long Hours</h4>
+      <p>Open from morning to 9 pm every day — whenever you need a battery, we are here.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">♻️</span>
+      <h4>Old Battery Buyback</h4>
+      <p>Bring your used battery and get a discount on your new one. Responsible disposal guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands" id="brands">
+  <div class="section-label" style="text-align:center">Trusted brands</div>
+  <h2 class="section-title">We Stock Top Brands</h2>
+  <p class="section-desc">All products sourced from India's leading battery manufacturers.</p>
+  <div class="brand-logos">
+    <div class="brand-chip primary">Livguard</div>
+    <div class="brand-chip">Exide</div>
+    <div class="brand-chip">Amaron</div>
+    <div class="brand-chip">Luminous</div>
+    <div class="brand-chip">Okaya</div>
+    <div class="brand-chip">Su-Kam</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Find us</div>
+  <h2 class="section-title">Visit or Call Us</h2>
+  <p class="section-desc">We're right in the heart of Peda Boddepalle, easy to find and always happy to help.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info-card">
+      <div class="contact-info-header">
+        <div class="avatar">SS</div>
+        <div>
+          <h3>Sri Srinivas Battery Sales</h3>
+          <p>Authorized Livguard Dealer</p>
+        </div>
+      </div>
+      <div class="contact-rows">
+        <div class="contact-row">
+          <div class="contact-row-icon">💬</div>
+          <div class="contact-row-text">
+            <div class="label">WhatsApp</div>
+            <div class="val"><a href="https://wa.me/919290468854?text=Hi%2C%20I%20want%20to%20enquire%20about%20batteries" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📞</div>
+          <div class="contact-row-text">
+            <div class="label">Phone</div>
+            <div class="val"><a href="tel:09290468854">092904 68854</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📍</div>
+          <div class="contact-row-text">
+            <div class="label">Address</div>
+            <div class="val">Ground Floor, Peda Boddepalle,<br/>Narsipatnam, Andhra Pradesh 531116</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🕘</div>
+          <div class="contact-row-text">
+            <div class="label">Store Hours</div>
+            <div class="val">Open daily · Closes 9 pm</div>
+            <div class="open-badge"><span class="dot"></span>Open Now</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🗺️</div>
+          <div class="contact-row-text">
+            <div class="label">Plus Code</div>
+            <div class="val">MJ86+6G Peda Boddepalle</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🌐</div>
+          <div class="contact-row-text">
+            <div class="label">Livguard Profile</div>
+            <div class="val"><a href="https://www.livguard.com/battery-inverter-dealers/livguard-sri-srinivas-battery-sales-battery-store-peda-boddepalle-narsipatnam-540258/Home" target="_blank" rel="noopener">View on Livguard.com ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3800.0!2d82.608!3d17.668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPeda%20Boddepalle%2C%20Narsipatnam%2C%20Andhra%20Pradesh%20531116!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Store location map">
+        </iframe>
+      </div>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted);">
+        📍 Ground Floor, Peda Boddepalle, Narsipatnam, AP 531116<br/>
+        <a href="https://maps.google.com/?q=Peda+Boddepalle,+Narsipatnam,+Andhra+Pradesh+531116" target="_blank" rel="noopener" style="color:var(--red); font-size:14px;">Get Directions on Google Maps ↗</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div>
+    <h2>Need a battery today?</h2>
+    <p>Call us and we'll help you find the right one — or visit us at the store.</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+    <a href="https://wa.me/919290468854?text=Hi%2C%20I%20want%20to%20enquire%20about%20batteries" target="_blank" rel="noopener" style="background:#25D366;color:#fff;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;">💬 WhatsApp Us</a>
+    <a href="tel:09290468854" class="btn-white">📞 092904 68854</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-row">
+        <div class="logo-circle">SS</div>
+        <span class="logo-name">Sri Srinivas Battery Sales</span>
+      </div>
+      <p>Your authorized Livguard dealer in Narsipatnam. Quality batteries, inverters, and expert service since day one.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:09290468854">092904 68854</a></li>
+        <li><a href="https://wa.me/919290468854?text=Hi%2C%20I%20want%20to%20enquire%20about%20batteries" target="_blank" rel="noopener">💬 WhatsApp Chat ↗</a></li>
+        <li><a href="#">Peda Boddepalle</a></li>
+        <li><a href="#">Narsipatnam, AP</a></li>
+        <li><a href="#">531116</a></li>
+        <li><a href="https://maps.google.com/?q=Peda+Boddepalle+Narsipatnam" target="_blank" rel="noopener">Get Directions ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sri Srinivas Battery Sales · Narsipatnam, Andhra Pradesh</p>
+    <p>Authorized dealer of <a href="https://www.livguard.com" target="_blank" rel="noopener">Livguard</a></p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+  <a class="wa-bubble" href="https://wa.me/919290468854?text=Hi%2C%20I%20want%20to%20enquire%20about%20batteries" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+</div>
+
+</body>
+</html>
